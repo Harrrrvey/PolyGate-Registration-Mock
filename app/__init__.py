@@ -1,0 +1,1 @@
+"""PolyGate synthetic registration sandbox."""

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyGate · 选课沙箱</title>
+  <base href="/">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/review.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">P</span>PolyGate <span class="brand-note">选课沙箱</span></a>
+      <div class="links"><a href="docs" target="_blank" rel="noopener">API 文档 ↗</a><span class="pill">MOCK</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <p class="eyebrow">SUBJECT REGISTRATION / 0.4.1</p>
+      <h1>选课评审台</h1>
+      <p class="muted">用合成学生验证选课、换班、退选和候补补位。</p>
+    </div>
+    <section class="session" aria-label="评审会话">
+      <label>演示组<select id="demo-group" data-max="{{max_group}}" data-auto-seconds="{{auto_seconds}}" aria-describedby="group-hint">
+        <option value="0">默认共享场景</option>
+      </select></label>
+      <label>模拟学生<select id="identity">
+        <option value="24200000d">24200000d · 本科 / 主场景</option>
+        <option value="24200001d">24200001d · 本科 / 候补队首</option>
+        <option value="24200002d">24200002d · 本科 / 持有名额</option>
+        <option value="26200003d">26200003d · 授课式 Master</option>
+        <option value="25200004d">25200004d · MPhil</option>
+        <option value="24200005d">24200005d · PhD</option>
+        <option value="23200006d">23200006d · Chan Hoi Yan (Synthetic)</option>
+        <option value="24200007d">24200007d · Wong Hoi Yan (Synthetic)</option>
+        <option value="25200008d">25200008d · Lee Hoi Yan (Synthetic)</option>
+        <option value="26200009d">26200009d · Cheung Hoi Yan (Synthetic)</option>
+        <option value="23200010d">23200010d · Lam Hoi Yan (Synthetic)</option>
+        <option value="24200011d">24200011d · Ho Hoi Yan (Synthetic)</option>
+        <option value="25200012d">25200012d · Chau Hoi Yan (Synthetic)</option>
+        <option value="26200013d">26200013d · Ng Hoi Yan (Synthetic)</option>
+        <option value="23200014d">23200014d · Lau Hoi Yan (Synthetic)</option>
+        <option value="24200015d">24200015d · Yip Hoi Yan (Synthetic)</option>
+        <option value="25200016d">25200016d · Tang Hoi Yan (Synthetic)</option>
+        <option value="26200017d">26200017d · Chan Chun Kit (Synthetic)</option>
+        <option value="23200018d">23200018d · Wong Chun Kit (Synthetic)</option>
+        <option value="24200019d">24200019d · Lee Chun Kit (Synthetic)</option>
+        <option value="25200020d">25200020d · Cheung Chun Kit (Synthetic)</option>
+        <option value="26200021d">26200021d · Lam Chun Kit (Synthetic)</option>
+        <option value="23200022d">23200022d · Ho Chun Kit (Synthetic)</option>
+        <option value="24200023d">24200023d · Chau Chun Kit (Synthetic)</option>
+        <option value="25200024d">25200024d · Ng Chun Kit (Synthetic)</option>
+        <option value="26200025d">26200025d · Lau Chun Kit (Synthetic)</option>
+        <option value="23200026d">23200026d · Yip Chun Kit (Synthetic)</option>
+        <option value="24200027d">24200027d · Tang Chun Kit (Synthetic)</option>
+        <option value="25200028d">25200028d · Chan Tsz Hei (Synthetic)</option>
+        <option value="26200029d">26200029d · Wong Tsz Hei (Synthetic)</option>
+        <option value="23200030d">23200030d · Lee Tsz Hei (Synthetic)</option>
+        <option value="24200031d">24200031d · Cheung Tsz Hei (Synthetic)</option>
+        <option value="25200032d">25200032d · Lam Tsz Hei (Synthetic)</option>
+        <option value="26200033d">26200033d · Ho Tsz Hei (Synthetic)</option>
+        <option value="23200034d">23200034d · Chau Tsz Hei (Synthetic)</option>
+        <option value="24200035d">24200035d · Ng Tsz Hei (Synthetic)</option>
+        <option value="25200036d">25200036d · Lau Tsz Hei (Synthetic)</option>
+        <option value="26200037d">26200037d · Yip Tsz Hei (Synthetic)</option>
+        <option value="23200038d">23200038d · Tang Tsz Hei (Synthetic)</option>
+        <option value="24200039d">24200039d · Chan Wing Sze (Synthetic)</option>
+        <option value="25200040d">25200040d · Wong Wing Sze (Synthetic)</option>
+        <option value="26200041d">26200041d · Lee Wing Sze (Synthetic)</option>
+        <option value="23200042d">23200042d · Cheung Wing Sze (Synthetic)</option>
+        <option value="24200043d">24200043d · Lam Wing Sze (Synthetic)</option>
+        <option value="25200044d">25200044d · Ho Wing Sze (Synthetic)</option>
+        <option value="26200045d">26200045d · Chau Wing Sze (Synthetic)</option>
+        <option value="23200046d">23200046d · Ng Wing Sze (Synthetic)</option>
+        <option value="24200047d">24200047d · Lau Wing Sze (Synthetic)</option>
+        <option value="25200048d">25200048d · Yip Wing Sze (Synthetic)</option>
+        <option value="26200049d">26200049d · Tang Wing Sze (Synthetic)</option>
+      </select></label>
+      <button id="sign-in" class="primary" disabled>进入模拟会话</button>
+      <button id="sign-out" hidden>退出</button>
+      <div class="session-meta"><span id="student-label">尚未登录</span><time id="clock">读取模拟时间…</time></div>
+    </section>
+    <p class="muted" id="group-hint"></p>
+    <p id="status" role="status" aria-live="polite">选择学生身份开始评审。</p>
+    <nav class="tabs" aria-label="评审功能">
+      <button data-tab="catalog" aria-current="page">选课与购物车</button>
+      <button data-tab="records">已选课与候补</button>
+      <button data-tab="plan">个人计划</button>
+      <button data-tab="trace">API 记录</button>
+    </nav>
+    <div id="content" aria-live="polite"></div>
+    <details class="controls">
+      <summary>场景控制 · 运维</summary>
+      <p class="muted">使用启动评审服务时显示的临时令牌。推进时钟和重置仅影响当前演示组。</p>
+      <div class="form-row">
+        <label>运维令牌<input id="operator-token" type="password" autocomplete="off" placeholder="粘贴本次启动令牌"></label>
+        <button id="advance">推进至下一补位时间</button>
+        <button id="reset">重置当前组</button>
+      </div>
+    </details>
+    <footer>PolyGate · 单学期合成数据 · 本地评审</footer>
+  </main>
+  <dialog id="dialog">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2><div id="dialog-detail"></div>
+      <div class="form-row dialog-actions"><button value="cancel" autofocus>返回</button><button class="primary" value="confirm">确认</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

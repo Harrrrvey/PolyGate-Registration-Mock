@@ -1,0 +1,2382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PolyGate Mock data v0.4",
+  "description": "PolyGate v0.4 扩充模拟数据合同。专业名称、课号及课程名称参考 PolyU 官方目录；身份、资格映射、名额、课表和业务记录为合成。来源见 MOCK_DATA_SOURCES_v0.4.json。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario",
+    "semesters",
+    "students",
+    "programmes",
+    "policies",
+    "personal_windows",
+    "tag_definitions",
+    "subject_pools",
+    "subjects",
+    "curriculum_requirements",
+    "offerings",
+    "subject_groups",
+    "standard_plan_items",
+    "personal_study_plans",
+    "study_plan_adjustments",
+    "academic_attempts",
+    "requirement_fulfilments",
+    "registrations",
+    "waitlist_entries",
+    "carts",
+    "previews",
+    "submissions",
+    "notifications",
+    "events",
+    "idempotency_records",
+    "mock_sessions",
+    "top_up_runs"
+  ],
+  "properties": {
+    "scenario": {
+      "$ref": "#/$defs/Scenario",
+      "description": "场景配置"
+    },
+    "semesters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Semester"
+      },
+      "description": "学期"
+    },
+    "students": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Student"
+      },
+      "description": "学生"
+    },
+    "programmes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Programme"
+      },
+      "description": "专业"
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Policy"
+      },
+      "description": "选课规则"
+    },
+    "personal_windows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Window"
+      },
+      "description": "个人选课窗口"
+    },
+    "tag_definitions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Tag"
+      },
+      "description": "课程标签定义"
+    },
+    "subject_pools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Pool"
+      },
+      "description": "课程池"
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Subject"
+      },
+      "description": "课程主数据"
+    },
+    "curriculum_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Requirement"
+      },
+      "description": "培养要求"
+    },
+    "offerings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Offering"
+      },
+      "description": "当期开课与资格映射"
+    },
+    "subject_groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Group"
+      },
+      "description": "班组及组件"
+    },
+    "standard_plan_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StandardPlanItem"
+      },
+      "description": "专业标准计划项"
+    },
+    "personal_study_plans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PersonalPlan"
+      },
+      "description": "个人修读计划"
+    },
+    "study_plan_adjustments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Adjustment"
+      },
+      "description": "个人计划变更"
+    },
+    "academic_attempts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Attempt"
+      },
+      "description": "实际修读尝试"
+    },
+    "requirement_fulfilments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Fulfilment"
+      },
+      "description": "要求完成记录"
+    },
+    "registrations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Registration"
+      },
+      "description": "正式注册记录"
+    },
+    "waitlist_entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Waitlist"
+      },
+      "description": "候补记录"
+    },
+    "carts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Cart"
+      },
+      "description": "购物车"
+    },
+    "previews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Preview"
+      },
+      "description": "预览记录（含退选等）"
+    },
+    "submissions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Submission"
+      },
+      "description": "选课提交结果"
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Notification"
+      },
+      "description": "模拟邮件/通知"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "description": "审计/变更事件"
+    },
+    "idempotency_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Idempotency"
+      },
+      "description": "幂等结果（内部）"
+    },
+    "mock_sessions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Session"
+      },
+      "description": "开发会话（内部，可选）"
+    },
+    "top_up_runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TopUpRun"
+      },
+      "description": "补位任务执行记录（内部）"
+    }
+  },
+  "$defs": {
+    "Scenario": {
+      "type": "object",
+      "title": "场景配置",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "rule_version",
+        "active_semester_id",
+        "business_time",
+        "timezone",
+        "enabled_registration_categories",
+        "preview_ttl_seconds",
+        "top_up_interval_minutes",
+        "next_top_up_at",
+        "plan_version",
+        "generation"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "description": "固定场景 ID；不同队伍/测试应隔离"
+        },
+        "rule_version": {
+          "type": "string",
+          "description": "Mock 规则版本"
+        },
+        "active_semester_id": {
+          "type": "string",
+          "description": "唯一可注册学期 ID"
+        },
+        "business_time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "可控模拟业务时间，不依赖电脑当前日期"
+        },
+        "timezone": {
+          "type": "string",
+          "description": "课表和选课窗口时区"
+        },
+        "enabled_registration_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "允许手动选课的分类代码；本样例仅 CAR"
+        },
+        "preview_ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "预览有效秒数，不代表保留名额"
+        },
+        "top_up_interval_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "模拟候补补位间隔分钟"
+        },
+        "next_top_up_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "下一次补位业务时间"
+        },
+        "plan_version": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "本场景计划数据修订号；个人计划另有版本"
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "场景重置代次；重置后递增，防止旧幂等键/会话跨轮污染"
+        }
+      }
+    },
+    "Semester": {
+      "type": "object",
+      "title": "学期",
+      "additionalProperties": false,
+      "required": [
+        "semester_id",
+        "name",
+        "access_mode",
+        "teaching_start",
+        "teaching_end"
+      ],
+      "properties": {
+        "semester_id": {
+          "type": "string",
+          "description": "学期 ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "学期展示名"
+        },
+        "access_mode": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "CONTEXT_ONLY"
+          ],
+          "description": "ACTIVE 可操作；CONTEXT_ONLY 仅历史/计划背景"
+        },
+        "teaching_start": {
+          "type": "string",
+          "format": "date",
+          "description": "教学开始日"
+        },
+        "teaching_end": {
+          "type": "string",
+          "format": "date",
+          "description": "教学结束日"
+        }
+      }
+    },
+    "Student": {
+      "type": "object",
+      "title": "学生",
+      "additionalProperties": false,
+      "required": [
+        "student_id",
+        "netid",
+        "display_name",
+        "academic_career",
+        "award_level",
+        "programme_id",
+        "curriculum_version",
+        "cohort_year",
+        "study_year",
+        "attendance_mode",
+        "is_final_year",
+        "status",
+        "email"
+      ],
+      "properties": {
+        "student_id": {
+          "type": "string",
+          "description": "合成学号：两位入学年份 + 六位唯一序号 + d，例如 24200000d；前缀与 cohort_year 一致",
+          "pattern": "^[0-9]{8}d$"
+        },
+        "netid": {
+          "type": "string",
+          "description": "模拟 NetID，本 fixture 与合成学号一致；权限仍由服务端学籍字段决定"
+        },
+        "display_name": {
+          "type": "string",
+          "description": "合成姓名"
+        },
+        "academic_career": {
+          "type": "string",
+          "enum": [
+            "UG",
+            "TPG",
+            "RPG"
+          ],
+          "description": "本科/授课式研究生/研究式研究生"
+        },
+        "award_level": {
+          "type": "string",
+          "enum": [
+            "BACHELOR",
+            "MASTER",
+            "MPHIL",
+            "PHD"
+          ],
+          "description": "学位层级"
+        },
+        "programme_id": {
+          "type": "string",
+          "description": "所属专业 ID"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "description": "适用培养方案版本"
+        },
+        "cohort_year": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "入学年份"
+        },
+        "study_year": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "在读年级"
+        },
+        "attendance_mode": {
+          "type": "string",
+          "enum": [
+            "FULL_TIME",
+            "PART_TIME",
+            "MIXED_MODE"
+          ],
+          "description": "修读模式"
+        },
+        "is_final_year": {
+          "type": "boolean",
+          "description": "是否毕业年级"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "SUSPENDED"
+          ],
+          "description": "Mock 学籍有效状态"
+        },
+        "email": {
+          "type": "string",
+          "description": "仅 example.invalid 的模拟收件地址"
+        }
+      }
+    },
+    "Programme": {
+      "type": "object",
+      "title": "专业",
+      "additionalProperties": false,
+      "required": [
+        "programme_id",
+        "name",
+        "curriculum_version",
+        "policy_id"
+      ],
+      "properties": {
+        "programme_id": {
+          "type": "string",
+          "description": "专业 ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "参考 PolyU 官方目录的专业/学位名称；培养配置为模拟"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "description": "方案版本"
+        },
+        "policy_id": {
+          "type": "string",
+          "description": "学分/选课规则 ID"
+        }
+      }
+    },
+    "Policy": {
+      "type": "object",
+      "title": "选课规则",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "max_registered_credits",
+        "max_waitlist_credits",
+        "phase_extra_credit_limit",
+        "phase_extra_credit_basis",
+        "allow_browse_before_open",
+        "allow_cart_before_open",
+        "preassigned_drop_requires_approval",
+        "source"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "description": "规则 ID"
+        },
+        "max_registered_credits": {
+          "type": "number",
+          "minimum": 0,
+          "description": "当前适用学期正式注册学分上限"
+        },
+        "max_waitlist_credits": {
+          "type": "number",
+          "minimum": 0,
+          "description": "活动候补总学分上限"
+        },
+        "phase_extra_credit_limit": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "首轮额外新增学分上限；null 表示未设限制"
+        },
+        "phase_extra_credit_basis": {
+          "type": "string",
+          "description": "额外学分的计数口径；本例 MANUAL_REGISTERED_IN_PHASE"
+        },
+        "allow_browse_before_open": {
+          "type": "boolean",
+          "description": "未到个人时间是否允许浏览（Mock 选择）"
+        },
+        "allow_cart_before_open": {
+          "type": "boolean",
+          "description": "未到个人时间是否允许编辑草稿（Mock 选择）"
+        },
+        "preassigned_drop_requires_approval": {
+          "type": "boolean",
+          "description": "预选课退选是否需要特定批准"
+        },
+        "source": {
+          "type": "string",
+          "description": "规则来源，区分官网规则与合成配置"
+        }
+      }
+    },
+    "Window": {
+      "type": "object",
+      "title": "个人选课窗口",
+      "additionalProperties": false,
+      "required": [
+        "window_id",
+        "student_id",
+        "semester_id",
+        "phase",
+        "opens_at",
+        "closes_at",
+        "allowed_actions"
+      ],
+      "properties": {
+        "window_id": {
+          "type": "string",
+          "description": "窗口 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "所属学生"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "学期"
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "SUBJECT_REGISTRATION",
+            "ADJUSTMENT",
+            "ADD_DROP"
+          ],
+          "description": "选课阶段"
+        },
+        "opens_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "个人最早操作时间（包含）"
+        },
+        "closes_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "窗口结束时间（不包含）；统一使用左闭右开"
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "允许 REGISTER/DROP/CANCEL_WAITLIST/CHANGE_COMPONENT 等动作"
+        }
+      }
+    },
+    "Tag": {
+      "type": "object",
+      "title": "课程标签定义",
+      "additionalProperties": false,
+      "required": [
+        "tag_id",
+        "type",
+        "code",
+        "display_name",
+        "taxonomy_version",
+        "applicable_careers",
+        "applicable_programme_ids",
+        "cohort_from",
+        "cohort_to",
+        "effective_from",
+        "effective_to",
+        "source"
+      ],
+      "properties": {
+        "tag_id": {
+          "type": "string",
+          "description": "标签 ID"
+        },
+        "type": {
+          "type": "string",
+          "description": "如 CAR_CLUSTER 或 READING_WRITING"
+        },
+        "code": {
+          "type": "string",
+          "description": "该分类体系中的代码，例如 A"
+        },
+        "display_name": {
+          "type": "string",
+          "description": "原始/可读标签名"
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "description": "分类体系版本，不把 CAR 代码跨版本混用"
+        },
+        "applicable_careers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "标签解释适用身份，不等于注册授权"
+        },
+        "applicable_programme_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "标签适用专业；空数组表示不限定专业"
+        },
+        "cohort_from": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "适用入学年下界；null 不限"
+        },
+        "cohort_to": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "适用入学年上界；null 不限"
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date",
+          "description": "标签生效日"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "失效日；null 无固定失效日"
+        },
+        "source": {
+          "type": "string",
+          "description": "标签来源，本样例均合成"
+        }
+      }
+    },
+    "Pool": {
+      "type": "object",
+      "title": "课程池",
+      "additionalProperties": false,
+      "required": [
+        "pool_id",
+        "name",
+        "curriculum_version"
+      ],
+      "properties": {
+        "pool_id": {
+          "type": "string",
+          "description": "课程池 ID"
+        },
+        "name": {
+          "type": "string",
+          "description": "合成池名，不冒称官方完整课程池"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "description": "适用培养版本"
+        }
+      }
+    },
+    "Subject": {
+      "type": "object",
+      "title": "课程主数据",
+      "additionalProperties": false,
+      "required": [
+        "subject_code",
+        "title",
+        "credits",
+        "credit_type",
+        "level",
+        "department",
+        "tag_ids",
+        "pool_ids",
+        "prerequisite_codes",
+        "corequisite_codes",
+        "exclusion_codes"
+      ],
+      "properties": {
+        "subject_code": {
+          "type": "string",
+          "description": "课程唯一代码"
+        },
+        "title": {
+          "type": "string",
+          "description": "课程名称"
+        },
+        "credits": {
+          "type": "number",
+          "minimum": 0,
+          "description": "课程学分；组件不重复计学分"
+        },
+        "credit_type": {
+          "type": "string",
+          "enum": [
+            "ACADEMIC",
+            "TRAINING"
+          ],
+          "description": "学术或训练学分类型"
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "课程级别"
+        },
+        "department": {
+          "type": "string",
+          "description": "开课部门名称"
+        },
+        "tag_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "课程标签 ID 列表"
+        },
+        "pool_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "所属课程池 ID 列表"
+        },
+        "prerequisite_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "需先通过的课程代码；本 Mock 简化为全部满足"
+        },
+        "corequisite_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "需已选或本批成功注册的同修课程"
+        },
+        "exclusion_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "不可并修/已修互斥课程代码"
+        }
+      }
+    },
+    "Requirement": {
+      "type": "object",
+      "title": "培养要求",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "programme_id",
+        "curriculum_version",
+        "type",
+        "name",
+        "required_credits",
+        "double_count_allowed"
+      ],
+      "properties": {
+        "requirement_id": {
+          "type": "string",
+          "description": "要求 ID"
+        },
+        "programme_id": {
+          "type": "string",
+          "description": "所属专业"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "description": "方案版本"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "CORE",
+            "PROGRAMME_ELECTIVE",
+            "CAR",
+            "FREE_ELECTIVE"
+          ],
+          "description": "要求性质"
+        },
+        "name": {
+          "type": "string",
+          "description": "要求名称"
+        },
+        "required_credits": {
+          "type": "number",
+          "minimum": 0,
+          "description": "需满足学分"
+        },
+        "double_count_allowed": {
+          "type": "boolean",
+          "description": "是否允许与其他要求重复抵扣；默认 false"
+        }
+      }
+    },
+    "Offering": {
+      "type": "object",
+      "title": "当期开课与资格映射",
+      "additionalProperties": false,
+      "required": [
+        "offering_id",
+        "semester_id",
+        "subject_code",
+        "registration_category",
+        "allowed_careers",
+        "allowed_programme_ids",
+        "curriculum_version",
+        "eligible_requirement_ids",
+        "group_ids"
+      ],
+      "properties": {
+        "offering_id": {
+          "type": "string",
+          "description": "当期开课记录 ID"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "开课学期"
+        },
+        "subject_code": {
+          "type": "string",
+          "description": "课程代码"
+        },
+        "registration_category": {
+          "type": "string",
+          "description": "本场景手动选课范围，如 CAR/CORE"
+        },
+        "allowed_careers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "获准注册的身份"
+        },
+        "allowed_programme_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "获准注册的专业；空数组在本设计表示未授权任何专业"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "description": "本条资格映射适用的培养版本"
+        },
+        "eligible_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "对匹配专业/版本可用于哪些要求；非已抵扣学分"
+        },
+        "group_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "本期开课班组 ID"
+        }
+      }
+    },
+    "Meeting": {
+      "type": "object",
+      "title": "上课安排",
+      "additionalProperties": false,
+      "required": [
+        "day",
+        "start",
+        "end",
+        "teaching_weeks",
+        "venue"
+      ],
+      "properties": {
+        "day": {
+          "type": "string",
+          "enum": [
+            "MON",
+            "TUE",
+            "WED",
+            "THU",
+            "FRI",
+            "SAT",
+            "SUN"
+          ],
+          "description": "星期"
+        },
+        "start": {
+          "type": "string",
+          "description": "HH:MM 开始时间"
+        },
+        "end": {
+          "type": "string",
+          "description": "HH:MM 结束时间"
+        },
+        "teaching_weeks": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "实际教学周集合；只有共同日期/周次才算冲突"
+        },
+        "venue": {
+          "type": "string",
+          "description": "合成地点"
+        }
+      }
+    },
+    "Component": {
+      "type": "object",
+      "title": "教学组件",
+      "additionalProperties": false,
+      "required": [
+        "component_id",
+        "type",
+        "capacity",
+        "meetings"
+      ],
+      "properties": {
+        "component_id": {
+          "type": "string",
+          "description": "组件 ID"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "LEC",
+            "TUT",
+            "LAB",
+            "SEM"
+          ],
+          "description": "Lecture/Tutorial/Lab/Seminar"
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "组件总容量；剩余名额从注册记录计算"
+        },
+        "meetings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Meeting"
+          },
+          "description": "该组件全部上课安排"
+        }
+      }
+    },
+    "SelectionRule": {
+      "type": "object",
+      "title": "组件选择规则",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "min_select",
+        "max_select"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "LEC",
+            "TUT",
+            "LAB",
+            "SEM"
+          ],
+          "description": "组件类别"
+        },
+        "min_select": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "最少选择数"
+        },
+        "max_select": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "最多选择数"
+        }
+      }
+    },
+    "Group": {
+      "type": "object",
+      "title": "班组及组件",
+      "additionalProperties": false,
+      "required": [
+        "group_id",
+        "offering_id",
+        "capacity",
+        "waitlist_enabled",
+        "waitlist_capacity",
+        "components",
+        "selection_rules",
+        "allowed_combinations"
+      ],
+      "properties": {
+        "group_id": {
+          "type": "string",
+          "description": "班组 ID"
+        },
+        "offering_id": {
+          "type": "string",
+          "description": "所属开课记录"
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "班组总容量，与组件容量同时约束"
+        },
+        "waitlist_enabled": {
+          "type": "boolean",
+          "description": "满额时是否允许候补"
+        },
+        "waitlist_capacity": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "班组队列容量（合成值）"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "description": "候选教学组件"
+        },
+        "selection_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SelectionRule"
+          },
+          "description": "每类组件需选择几个"
+        },
+        "allowed_combinations": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "合法 component_id 组合白名单"
+        }
+      }
+    },
+    "StandardPlanItem": {
+      "type": "object",
+      "title": "专业标准计划项",
+      "additionalProperties": false,
+      "required": [
+        "standard_item_id",
+        "programme_id",
+        "curriculum_version",
+        "requirement_id",
+        "subject_code",
+        "semester_id"
+      ],
+      "properties": {
+        "standard_item_id": {
+          "type": "string",
+          "description": "标准计划项 ID"
+        },
+        "programme_id": {
+          "type": "string",
+          "description": "专业"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "description": "培养版本"
+        },
+        "requirement_id": {
+          "type": "string",
+          "description": "对应培养要求"
+        },
+        "subject_code": {
+          "type": "string",
+          "description": "指定课程代码"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "标准建议学期"
+        }
+      }
+    },
+    "PlanItem": {
+      "type": "object",
+      "title": "个人计划项",
+      "additionalProperties": false,
+      "required": [
+        "plan_item_id",
+        "standard_item_id",
+        "requirement_id",
+        "subject_code",
+        "original_semester_id",
+        "target_semester_id",
+        "scheduling_status",
+        "source_adjustment_id"
+      ],
+      "properties": {
+        "plan_item_id": {
+          "type": "string",
+          "description": "稳定 ID；提前/延后时不新建重复待修项"
+        },
+        "standard_item_id": {
+          "type": "string",
+          "description": "对应标准计划项"
+        },
+        "requirement_id": {
+          "type": "string",
+          "description": "对应要求"
+        },
+        "subject_code": {
+          "type": "string",
+          "description": "课程代码"
+        },
+        "original_semester_id": {
+          "type": "string",
+          "description": "原定学期，保留历史"
+        },
+        "target_semester_id": {
+          "type": "string",
+          "description": "当前有效目标学期"
+        },
+        "scheduling_status": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "MOVED_BY_APPROVAL",
+            "NEEDS_REPLAN"
+          ],
+          "description": "正常/获批移课/需要重排"
+        },
+        "source_adjustment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "生效变更 ID；无变更为 null"
+        }
+      }
+    },
+    "PersonalPlan": {
+      "type": "object",
+      "title": "个人修读计划",
+      "additionalProperties": false,
+      "required": [
+        "plan_id",
+        "student_id",
+        "programme_id",
+        "curriculum_version",
+        "version",
+        "items"
+      ],
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "description": "计划 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "programme_id": {
+          "type": "string",
+          "description": "专业"
+        },
+        "curriculum_version": {
+          "type": "string",
+          "description": "培养版本"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "个人计划乐观并发版本"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanItem"
+          },
+          "description": "有效个人计划项"
+        }
+      }
+    },
+    "Approval": {
+      "type": "object",
+      "title": "合成批准依据",
+      "additionalProperties": false,
+      "required": [
+        "approval_reference",
+        "approved_by",
+        "approved_at",
+        "reason_code",
+        "conditions",
+        "waivers",
+        "source"
+      ],
+      "properties": {
+        "approval_reference": {
+          "type": "string",
+          "description": "合成批准编号"
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "合成系办主体；非真实个人"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "批准业务时间"
+        },
+        "reason_code": {
+          "type": "string",
+          "description": "提前/延后原因代码"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "批准附带条件的可读描述"
+        },
+        "waivers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "明确豁免的规则代码；空数组表示不豁免"
+        },
+        "source": {
+          "type": "string",
+          "description": "合成 fixture 或受限导入来源"
+        }
+      }
+    },
+    "Adjustment": {
+      "type": "object",
+      "title": "个人计划变更",
+      "additionalProperties": false,
+      "required": [
+        "adjustment_id",
+        "student_id",
+        "plan_item_id",
+        "type",
+        "from_semester_id",
+        "to_semester_id",
+        "approval_status",
+        "application_status",
+        "expected_plan_version",
+        "approval"
+      ],
+      "properties": {
+        "adjustment_id": {
+          "type": "string",
+          "description": "变更 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "plan_item_id": {
+          "type": "string",
+          "description": "被修改的稳定计划项"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ADVANCE",
+            "DEFER"
+          ],
+          "description": "提前或延后"
+        },
+        "from_semester_id": {
+          "type": "string",
+          "description": "变更前有效学期"
+        },
+        "to_semester_id": {
+          "type": "string",
+          "description": "目标学期"
+        },
+        "approval_status": {
+          "type": "string",
+          "enum": [
+            "APPROVED",
+            "REJECTED",
+            "REVOKED"
+          ],
+          "description": "批准状态；未批准申请不纳入此批准 fixture"
+        },
+        "application_status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "APPLIED",
+            "FAILED"
+          ],
+          "description": "批准是否已应用于计划"
+        },
+        "expected_plan_version": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "应用前预期个人计划版本"
+        },
+        "approval": {
+          "$ref": "#/$defs/Approval",
+          "description": "合成批准依据"
+        }
+      }
+    },
+    "Attempt": {
+      "type": "object",
+      "title": "实际修读尝试",
+      "additionalProperties": false,
+      "required": [
+        "attempt_id",
+        "student_id",
+        "plan_item_id",
+        "semester_id",
+        "subject_code",
+        "registration_id",
+        "result"
+      ],
+      "properties": {
+        "attempt_id": {
+          "type": "string",
+          "description": "修读尝试 ID，重修另建"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "plan_item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "对应个人计划项；自由选修或既往记录可为空"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "实际修读学期"
+        },
+        "subject_code": {
+          "type": "string",
+          "description": "课程"
+        },
+        "registration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "对应注册 ID；既往成绩导入可无本服务注册记录"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "IN_PROGRESS",
+            "PASSED",
+            "FAILED",
+            "DROPPED",
+            "EXEMPTED"
+          ],
+          "description": "实际结果，不与批准状态混用"
+        }
+      }
+    },
+    "Fulfilment": {
+      "type": "object",
+      "title": "要求完成记录",
+      "additionalProperties": false,
+      "required": [
+        "fulfilment_id",
+        "student_id",
+        "requirement_id",
+        "attempt_id",
+        "credited_credits",
+        "status"
+      ],
+      "properties": {
+        "fulfilment_id": {
+          "type": "string",
+          "description": "抵扣记录 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "requirement_id": {
+          "type": "string",
+          "description": "被满足的要求"
+        },
+        "attempt_id": {
+          "type": "string",
+          "description": "对应通过/获批免修记录"
+        },
+        "credited_credits": {
+          "type": "number",
+          "minimum": 0,
+          "description": "正式计入该要求的学分"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "CONFIRMED",
+            "REVOKED"
+          ],
+          "description": "有效或已撤销"
+        }
+      }
+    },
+    "Registration": {
+      "type": "object",
+      "title": "正式注册记录",
+      "additionalProperties": false,
+      "required": [
+        "registration_id",
+        "student_id",
+        "semester_id",
+        "subject_code",
+        "group_id",
+        "component_ids",
+        "source",
+        "source_adjustment_id",
+        "plan_item_id",
+        "attempt_id",
+        "status",
+        "created_at",
+        "dropped_at"
+      ],
+      "properties": {
+        "registration_id": {
+          "type": "string",
+          "description": "注册 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "注册学期"
+        },
+        "subject_code": {
+          "type": "string",
+          "description": "课程"
+        },
+        "group_id": {
+          "type": "string",
+          "description": "班组"
+        },
+        "component_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "完整 LEC/TUT 组合"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "DEPARTMENT_PREASSIGNED",
+            "DEPARTMENT_ADJUSTMENT",
+            "STUDENT_SUBMISSION",
+            "WAITLIST_PROMOTION"
+          ],
+          "description": "注册来源"
+        },
+        "source_adjustment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "若来自获批移课，关联变更 ID"
+        },
+        "plan_item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "对应个人应修项，可空"
+        },
+        "attempt_id": {
+          "type": "string",
+          "description": "关联实际修读尝试"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "REGISTERED",
+            "DROPPED"
+          ],
+          "description": "注册有效/已退选"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "创建业务时间"
+        },
+        "dropped_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "退选时间，未退选为 null"
+        }
+      }
+    },
+    "Blocker": {
+      "type": "object",
+      "title": "校验原因",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "related_ids"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "稳定规则/错误码"
+        },
+        "message": {
+          "type": "string",
+          "description": "中文可读原因"
+        },
+        "related_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "相关课程、组件或记录 ID"
+        }
+      }
+    },
+    "Waitlist": {
+      "type": "object",
+      "title": "候补记录",
+      "additionalProperties": false,
+      "required": [
+        "entry_id",
+        "student_id",
+        "semester_id",
+        "subject_code",
+        "group_id",
+        "component_ids",
+        "status",
+        "joined_at",
+        "last_processed_at",
+        "last_blockers",
+        "registration_id"
+      ],
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "description": "候补 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "学期"
+        },
+        "subject_code": {
+          "type": "string",
+          "description": "课程"
+        },
+        "group_id": {
+          "type": "string",
+          "description": "队列所属班组"
+        },
+        "component_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "固定一个候选组合"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "WAITLISTED",
+            "ENROLLED",
+            "CANCELLED",
+            "EXPIRED"
+          ],
+          "description": "活动/补位成功/取消/到期"
+        },
+        "joined_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "入队时间；同时间按 entry_id 确定性排序"
+        },
+        "last_processed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "最近补位检查时间"
+        },
+        "last_blockers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Blocker"
+          },
+          "description": "上次未能补位原因"
+        },
+        "registration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "补位成功后关联注册 ID"
+        }
+      }
+    },
+    "CartItem": {
+      "type": "object",
+      "title": "购物车项",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "subject_code",
+        "group_id",
+        "component_ids",
+        "on_full"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "草稿项 ID"
+        },
+        "subject_code": {
+          "type": "string",
+          "description": "课程"
+        },
+        "group_id": {
+          "type": "string",
+          "description": "班组"
+        },
+        "component_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "选中的完整组件组合"
+        },
+        "on_full": {
+          "type": "string",
+          "enum": [
+            "REJECT",
+            "WAITLIST_IF_AVAILABLE"
+          ],
+          "description": "满额后拒绝或接受候补"
+        }
+      }
+    },
+    "Cart": {
+      "type": "object",
+      "title": "购物车",
+      "additionalProperties": false,
+      "required": [
+        "cart_id",
+        "student_id",
+        "semester_id",
+        "version",
+        "items"
+      ],
+      "properties": {
+        "cart_id": {
+          "type": "string",
+          "description": "购物车 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "学期"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "草稿版本，编辑后递增"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CartItem"
+          },
+          "description": "草稿项，不占位或计正式学分"
+        }
+      }
+    },
+    "Check": {
+      "type": "object",
+      "title": "单项检查结果",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "passed",
+        "message"
+      ],
+      "properties": {
+        "rule": {
+          "type": "string",
+          "description": "检查规则代码"
+        },
+        "passed": {
+          "type": "boolean",
+          "description": "是否通过"
+        },
+        "message": {
+          "type": "string",
+          "description": "说明"
+        }
+      }
+    },
+    "PreviewItem": {
+      "type": "object",
+      "title": "预览课程结果",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "expected_outcome",
+        "checks",
+        "blockers",
+        "warnings"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "购物车项 ID"
+        },
+        "expected_outcome": {
+          "type": "string",
+          "enum": [
+            "REGISTERED",
+            "WAITLISTED",
+            "BLOCKED"
+          ],
+          "description": "预计结果"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "description": "执行的校验"
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Blocker"
+          },
+          "description": "阻断原因"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "候补等需用户注意的信息"
+        }
+      }
+    },
+    "Projection": {
+      "type": "object",
+      "title": "学分投影",
+      "additionalProperties": false,
+      "required": [
+        "registered_before",
+        "registered_after",
+        "waitlist_before",
+        "waitlist_after"
+      ],
+      "properties": {
+        "registered_before": {
+          "type": "number",
+          "minimum": 0,
+          "description": "正式注册当前总学分"
+        },
+        "registered_after": {
+          "type": "number",
+          "minimum": 0,
+          "description": "本次提交成功后的预计正式总学分"
+        },
+        "waitlist_before": {
+          "type": "number",
+          "minimum": 0,
+          "description": "当前活动候补总学分"
+        },
+        "waitlist_after": {
+          "type": "number",
+          "minimum": 0,
+          "description": "本次后的预计活动候补学分"
+        }
+      }
+    },
+    "Preview": {
+      "type": "object",
+      "title": "预览记录（含退选等）",
+      "additionalProperties": false,
+      "required": [
+        "preview_id",
+        "student_id",
+        "semester_id",
+        "action",
+        "target_id",
+        "cart_version",
+        "plan_version",
+        "state_fingerprint",
+        "expires_at",
+        "can_submit",
+        "items",
+        "credit_projection",
+        "requested_group_id",
+        "requested_component_ids"
+      ],
+      "properties": {
+        "preview_id": {
+          "type": "string",
+          "description": "预览凭据 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "学期"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "CART_SUBMIT",
+            "DROP",
+            "CANCEL_WAITLIST",
+            "CHANGE_COMPONENT"
+          ],
+          "description": "动作类型"
+        },
+        "target_id": {
+          "type": "string",
+          "description": "购物车/注册/候补目标 ID"
+        },
+        "cart_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "购物车版本；非购物车动作可空"
+        },
+        "plan_version": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "个人计划版本；无个人计划的角色可空"
+        },
+        "state_fingerprint": {
+          "type": "string",
+          "description": "影响结果的资格/名额/组合快照指纹"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "凭据到期时间"
+        },
+        "can_submit": {
+          "type": "boolean",
+          "description": "预览是否无阻断项"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PreviewItem"
+          },
+          "description": "购物车逐项结果；其他动作可为空"
+        },
+        "credit_projection": {
+          "$ref": "#/$defs/Projection",
+          "description": "动作前后学分投影"
+        },
+        "requested_group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "换班预览绑定的新班组；其他动作 null"
+        },
+        "requested_component_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "换班预览绑定的新组件组合；其他动作为空数组"
+        }
+      }
+    },
+    "SubmissionResult": {
+      "type": "object",
+      "title": "提交逐项结果",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "outcome",
+        "registration_id",
+        "waitlist_entry_id"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "description": "对应草稿项"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "REGISTERED",
+            "WAITLISTED"
+          ],
+          "description": "已注册或已候补"
+        },
+        "registration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "注册成功记录"
+        },
+        "waitlist_entry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "候补成功记录"
+        }
+      }
+    },
+    "Submission": {
+      "type": "object",
+      "title": "选课提交结果",
+      "additionalProperties": false,
+      "required": [
+        "submission_id",
+        "student_id",
+        "semester_id",
+        "preview_id",
+        "reference_number",
+        "status",
+        "results",
+        "created_at"
+      ],
+      "properties": {
+        "submission_id": {
+          "type": "string",
+          "description": "提交 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "学生"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "学期"
+        },
+        "preview_id": {
+          "type": "string",
+          "description": "已确认预览"
+        },
+        "reference_number": {
+          "type": "string",
+          "description": "用户可记录的合成参考号"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "COMMITTED"
+          ],
+          "description": "事务成功提交；阻断错误不留半完成注册"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubmissionResult"
+          },
+          "description": "各项最终结果"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "提交时间"
+        }
+      }
+    },
+    "Notification": {
+      "type": "object",
+      "title": "模拟邮件/通知",
+      "additionalProperties": false,
+      "required": [
+        "notification_id",
+        "student_id",
+        "type",
+        "channel",
+        "recipient",
+        "subject",
+        "body",
+        "related_registration_id",
+        "delivery_status",
+        "attempt_count",
+        "read_at",
+        "created_at"
+      ],
+      "properties": {
+        "notification_id": {
+          "type": "string",
+          "description": "通知 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "收件学生"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "WAITLIST_ENROLLED"
+          ],
+          "description": "当前模拟补位成功通知"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "MOCK_EMAIL"
+          ],
+          "description": "仅模拟邮件"
+        },
+        "recipient": {
+          "type": "string",
+          "description": "example.invalid 地址"
+        },
+        "subject": {
+          "type": "string",
+          "description": "标题"
+        },
+        "body": {
+          "type": "string",
+          "description": "正文"
+        },
+        "related_registration_id": {
+          "type": "string",
+          "description": "关联已成功注册记录"
+        },
+        "delivery_status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "DELIVERED",
+            "FAILED"
+          ],
+          "description": "投递状态，失败不撤销注册"
+        },
+        "attempt_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "投递次数"
+        },
+        "read_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "读取时间"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "生成时间"
+        }
+      }
+    },
+    "Event": {
+      "type": "object",
+      "title": "审计/变更事件",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "student_id",
+        "type",
+        "related_id",
+        "before",
+        "after",
+        "effective_at"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "description": "事件 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "相关学生"
+        },
+        "type": {
+          "type": "string",
+          "description": "计划应用、注册、退选、补位等事件代码"
+        },
+        "related_id": {
+          "type": "string",
+          "description": "相关业务记录 ID"
+        },
+        "before": {
+          "description": "变更前快照；其内容遵循相关实体结构"
+        },
+        "after": {
+          "description": "变更后快照"
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "事件生效时间"
+        }
+      }
+    },
+    "Idempotency": {
+      "type": "object",
+      "title": "幂等结果（内部）",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "student_id",
+        "action",
+        "target_id",
+        "request_hash",
+        "http_status",
+        "response_body",
+        "expires_at"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "客户端幂等键"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "主体"
+        },
+        "action": {
+          "type": "string",
+          "description": "命令类型"
+        },
+        "target_id": {
+          "type": "string",
+          "description": "目标资源"
+        },
+        "request_hash": {
+          "type": "string",
+          "description": "请求参数摘要"
+        },
+        "http_status": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "首次响应状态码"
+        },
+        "response_body": {
+          "description": "缓存的完整响应，遵循响应信封"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "键记录失效时间"
+        }
+      }
+    },
+    "Session": {
+      "type": "object",
+      "title": "开发会话（内部，可选）",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "student_id",
+        "token_hash",
+        "expires_at",
+        "revoked_at"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "description": "合成会话 ID"
+        },
+        "student_id": {
+          "type": "string",
+          "description": "绑定的模拟学生"
+        },
+        "token_hash": {
+          "type": "string",
+          "description": "只保存令牌摘要，不在数据中放可用真实凭据"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "会话到期时间"
+        },
+        "revoked_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "撤销时间"
+        }
+      }
+    },
+    "TopUpRun": {
+      "type": "object",
+      "title": "补位任务执行记录（内部）",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "semester_id",
+        "started_at",
+        "status",
+        "processed_entry_ids",
+        "enrolled_entry_ids",
+        "created_notification_ids"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "description": "执行 ID"
+        },
+        "semester_id": {
+          "type": "string",
+          "description": "当前学期"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "执行时间"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "COMPLETED",
+            "FAILED"
+          ],
+          "description": "运行结果"
+        },
+        "processed_entry_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "本轮检查的请求"
+        },
+        "enrolled_entry_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "本轮补位成功请求"
+        },
+        "created_notification_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "产生的通知 ID"
+        }
+      }
+    }
+  }
+}
